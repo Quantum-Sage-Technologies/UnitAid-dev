@@ -1,6 +1,15 @@
 {
   "buildCommand": "bash scripts/build-public-site.sh",
   "outputDirectory": "public-site",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
   "redirects": [
     { "source": "/illustrated-journey-dashboard.html", "destination": "/", "permanent": false },
     { "source": "/:lang(fr|pt)/illustrated-journey-dashboard.html", "destination": "/:lang/", "permanent": false },

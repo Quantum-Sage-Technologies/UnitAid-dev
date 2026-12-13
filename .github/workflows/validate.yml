@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
 
+# Reads the repository and nothing else. Stated here so the job does not
+# depend on the repository's default token setting staying read-only.
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
