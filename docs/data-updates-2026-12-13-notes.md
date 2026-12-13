@@ -5,7 +5,8 @@ change (DHA–PPQ's Nigeria register figures) and two source-registry
 corrections, in one commit. It answers the seven watch and scan issues open
 on 13 Dec 2026.
 
-Status: one commit, pushed, pull request open; not merged, not published.
+Status: merged as #167 and published to the data repository on 13 Dec 2026
+(section 9).
 
 # 1. What each open issue needed
 
@@ -190,8 +191,8 @@ quarterly brief if due.
 # 8. After the merge: the translation of the register's label
 
 Branch `fix/ongoing-renewal-translation`, from `main` `dcc775f`. One commit,
-`i18n/translations.json` only. Status: pushed, pull request open; not merged,
-nothing published yet.
+`i18n/translations.json` only. Status: merged as #170 on 13 Dec 2026, before
+the publish.
 
 #167 was merged on 13 Dec 2026 and the translate bot ran. Step 1 of section 6
 found what it warned about, and one thing worse:
@@ -225,3 +226,29 @@ is current again); `build-locale-pages.js` all checks passed;
 
 Publish after this is merged, not before: a publish from `main` as it stands
 would send the bot's wording to RBM.
+
+# 9. Published, 13 Dec 2026
+
+- Merged: #167 (data), then #170 (French and Portuguese wording).
+- Published by hand with "Publish to RBM data repo": data repository commit
+  `4ffad1f`. The dry run listed 7 changes for RBM's readers, the ones in
+  sections 2 and 3. All three language files were read back from GitHub Pages
+  after the build: the new Nigeria sentence, "last updated" 13 Dec 2026, and
+  "Ongoing Renewal" in English in French and Portuguese.
+- Watch issues #160, #161, #164, #165 and #166 are closed with a note each.
+  The monthly scans #134 and #163 stay open with a progress comment.
+
+**The publish failed twice first, and will again.** The organisation now
+refuses fine-grained personal access tokens that live longer than 90 days.
+The token in `DATA_REPO_TOKEN` was one, so the first run failed at the
+checkout of the data repository. Its replacement (Contents read and write on
+the data repository only, 90 days) had to be approved by an organisation
+owner; until it was, it could read the public repository, so a dry run
+passed, but the push was refused with 403. A dry run therefore does not prove
+that the token can write. The token expires 90 days after 13 Dec 2026: renew
+it before then, or the publish fails at the push.
+
+**Previews.** The `preview` check failed on all four pull requests of
+13 Dec at "Fetch the preview project's settings" (last success 24 Nov).
+`VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` were set again on
+13 Dec; the pull request that carries this section is the first test of them.
