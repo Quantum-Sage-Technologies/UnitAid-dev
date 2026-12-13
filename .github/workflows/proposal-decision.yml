@@ -94,8 +94,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
-          read -r PR SHA < <(gh pr list --head "proposal/$ISSUE_NUMBER" --state open --json number,headRefOid \
-            --jq '.[0] // {} | [.number // "", .headRefOid // ""] | @tsv')
+          # This repository's own branch only: --head matches the branch name,
+          # which a pull request from a fork can share (see scripts/proposal-pr.sh).
+          read -r PR SHA < <(gh pr list --head "proposal/$ISSUE_NUMBER" --state open \
+            --json number,headRefOid,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)][0] // {} | [.number // "", .headRefOid // ""] | @tsv')
           if [ -z "$PR" ]; then
             gh issue comment "$ISSUE_NUMBER" --body \
               "**Not approved.** No open pull request carries this proposal. Rebuild it — Actions → Proposal intake → Run workflow, with this issue's number — then approve again. The label has been removed."

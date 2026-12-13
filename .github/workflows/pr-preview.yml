@@ -66,9 +66,15 @@ jobs:
           PR: ${{ github.event.pull_request.number || inputs.pr }}
         run: |
           [[ "$PR" =~ ^[0-9]+$ ]] || { echo "::error::not a pull request number: $PR"; exit 1; }
-          read -r STATE BASE SHA < <(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" \
-            --json state,baseRefName,headRefOid --jq '[.state, .baseRefName, .headRefOid] | @tsv')
+          read -r STATE BASE SHA FORK < <(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" \
+            --json state,baseRefName,headRefOid,isCrossRepository \
+            --jq '[.state, .baseRefName, .headRefOid, (.isCrossRepository | tostring)] | @tsv')
           [ "$STATE" = "OPEN" ] || { echo "::error::#$PR is $STATE, not open"; exit 1; }
+          # A dispatched run has the secrets whatever the pull request is, and
+          # the steps below run the pull request's own scripts. The `if` above
+          # keeps forks out of the pull_request path; this keeps them out of
+          # the dispatch path too.
+          [ "$FORK" = "false" ] || { echo "::error::#$PR comes from a fork; it gets no preview"; exit 1; }
           [ "$BASE" = "main" ] || { echo "::error::#$PR targets $BASE, not main"; exit 1; }
           echo "number=$PR" >> "$GITHUB_OUTPUT"
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"

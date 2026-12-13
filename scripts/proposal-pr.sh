@@ -48,7 +48,11 @@ git commit --quiet -m "Proposal #$N: $TITLE" -m "Applied from the snapshot recor
 git push --quiet --force origin "$BRANCH"
 SHA=$(git rev-parse HEAD)
 
-PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+# Only this repository's own branch. `gh pr list --head` matches the branch
+# NAME, so it also returns a pull request opened from a fork whose branch has
+# the same name; that one is somebody else's code and is never the proposal.
+PR=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
+  --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')
 if [ -z "$PR" ]; then
   BODY_FILE=$(mktemp)
   cat > "$BODY_FILE" <<EOF

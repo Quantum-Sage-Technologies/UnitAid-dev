@@ -294,3 +294,56 @@ checked against this repository's real issues: the owner's show `OWNER`, the
 bot's show `NONE`, and Jackson is listed as a collaborator with write access.
 The expression form `contains(fromJSON('[…]'), value)` is GitHub's documented
 one; it has not run on GitHub, because Actions is blocked by billing.
+
+## Pull requests from forks never get a preview, 13 Dec
+
+Branch `fix/proposal-pr-own-branches-only`, from `main` `af34690`. One commit,
+three files. Found in the security review of 13 Dec 2026.
+
+**What was wrong.** `gh pr list --head proposal/N` matches the branch *name*.
+A pull request opened from a fork whose branch is also called `proposal/N` is
+returned too, and newest first. `scripts/proposal-pr.sh` and the approve job
+both took `.[0]`, so either could pick the fork's pull request and hand its
+number to `pr-preview.yml`. A dispatched preview run skipped the fork check
+(the `if` on the job tests it only for `pull_request` events), checked out
+that pull request's commit and ran its scripts in a job whose later steps hold
+`VERCEL_TOKEN`. Anyone with a GitHub account could have set this up; it needed
+a team member to file, edit or approve a proposal with that number afterwards.
+
+**Was it used?** Nothing suggests so. The repository has no forks, none of its
+pull requests has come from one, and no proposal was open on 13 Dec 2026.
+The merge itself was never at risk: the approve job compares the branch it
+fetched from this repository with the pull request's commit and merges with
+`--match-head-commit`.
+
+**The change.**
+
+- `scripts/proposal-pr.sh` and `proposal-decision.yml` keep only pull requests
+  whose branch is in this repository (`isCrossRepository` false). With only a
+  fork's pull request present, the lookup is empty: intake opens the bot's own
+  pull request, and the approve job answers "No open pull request carries
+  this proposal", as it does today when there is none.
+- `pr-preview.yml` refuses a fork's pull request in the dispatch path as well,
+  so the rule holds whoever starts the run and with whatever number.
+
+**Rejected: the fork check in `pr-preview.yml` alone.** It closes the token
+exposure, but the lookups would still pick the fork's pull request, so intake
+would never open the bot's own and its comment would send the reviewer to the
+outsider's pull request.
+
+**Checked.** Both filters were run against real data: this repository's own
+pull request #167 is found by both, and a branch name that only forks use
+(`patch-1` on cli/cli) gives an empty result. `bash -n` on the script; both
+workflow files parse. Not run on GitHub: that needs a merge to `main`, since a
+dispatched run uses the workflow file on `main`.
+
+**Left alone.**
+
+- The preview job still runs a pull request's own scripts on the runner that
+  later holds the token. For the team's own branches that is the design (a
+  writer can already push to `main`). Building in one job and deploying the
+  built output from a second, which alone holds the token, would remove the
+  reliance on this check.
+- An approval is the label, and the label carries no commit. An author who
+  edits the issue just before the reviewer labels it gets the edited version
+  merged as approved. Binding the approval to a commit is a design change.
