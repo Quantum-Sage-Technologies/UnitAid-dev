@@ -469,9 +469,9 @@ window.LAUNCH_SOURCES =
       "plain": "The national register of every medicine approved for sale in Nigeria.",
       "collection": "automated",
       "public": true,
-      "findings": "Fetched monthly by scripts/fetch-nafdac.js. 48 portfolio registrations at first snapshot, 22 of them lapsed. Plain HTTP only — the host's HTTPS hangs after handshake.",
+      "findings": "Fetched monthly by scripts/fetch-nafdac.js. 48 portfolio registrations at first snapshot, 22 of them lapsed. From the 4 Dec 2026 extract the register no longer uses the status Inactive: every entry it listed as Inactive now reads \"Ongoing Renewal\", and 44 portfolio registrations are returned, 20 of them \"Ongoing Renewal\". Plain HTTP only — the host's HTTPS hangs after handshake.",
       "relevance": "Ground truth for the country access map's registered level in Nigeria, the largest malaria burden country.",
-      "checked": "2026-10-12"
+      "checked": "2026-12-13"
     },
     {
       "id": "novartis-kaluma",
@@ -955,14 +955,14 @@ window.LAUNCH_SOURCES =
       "alsoSee": [
         { "label": "WHO's publication record for it", "url": "https://www.who.int/publications/i/item/guidelines-for-malaria" }
       ],
-      "year": "Living guideline — current version 13 August 2025",
+      "year": "Living guideline — current version 10 September 2026",
       "products": ["all"],
       "plain": "Which medicines the World Health Organization recommends, and from when.",
       "collection": "manual",
       "public": true,
-      "findings": "Living guideline, revised one to three times a year, so a fixed publication year goes stale silently. Current version confirmed 2026-09-21 via the MAGICapp API (guideline 10462): \"WHO guidelines for malaria - 13 August 2025\", last edited 2 September 2025. That API is free and needs no key, so a version watcher is buildable and is not yet built.",
+      "findings": "Living guideline, revised one to three times a year, so a fixed publication year goes stale silently. Current version confirmed 2026-12-13 on WHO's publication record: \"WHO guidelines for malaria\", 10 September 2026 (WHO Reference Number 10.2471/B09879, 494 pp.), which replaces the version of 13 August 2025. WHO lists its updated recommendations as: intermittent preventive treatment in HIV-positive pregnant women; single-dose primaquine for transmission blocking in areas of moderate to high transmission; a new formulation of artemether-lumefantrine for children under 5 kg; and three-dose versus four-dose vaccination schedules. None of the four is a treatment recommendation for a medicine on this dashboard. The full text was not read for this check (WHO's PDF refused automated requests). The MAGICapp API lists the new version as guideline 11661 (it was 10462), so the guideline number changes with each version; that API is free and needs no key, so a version watcher is buildable and is not yet built.",
       "relevance": "The gate every product passes at the WHO recommendation stage; DHA-PPQ is recommended first- and second-line for uncomplicated P. falciparum with long post-treatment prophylaxis.",
-      "checked": "2026-09-21"
+      "checked": "2026-12-13"
     },
     {
       "id": "who-threat-maps",
