@@ -5,7 +5,14 @@
     <link>https://kochrisdev.github.io/launch-transparency-dashboard/</link>
     <description>Changes to tracked antimalarial product statuses on the LAUNCH dashboard (draft data).</description>
     <language>en</language>
-    <lastBuildDate>Mon, 16 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>DHA–PPQ: Country registration stage: Nigeria's register detail recounted from the NAFD…</title>
+      <description>Country registration stage: Nigeria's register detail recounted from the NAFDAC Greenbook extract of 4 Dec 2026 (the same count on the live register on 13 Dec 2026): 43 presentations, of which 23 are Active and 20 are listed as "Ongoing Renewal"; was 46, 23 active and 23 lapsed. The register no longer uses the status Inactive: all 18 entries it listed as Inactive on 3 Nov and still returns now read "Ongoing Renewal", as do Kinotem Tablets (B4-0860) and Kinotem Powder for Oral Suspension (B4-3882), which expired on 1 Dec 2026 and were Active. 17 of the 20 are past their expiry date. The words "have lapsed (registrations not being maintained, itself an underuse signal)" are removed, because the register now describes these entries as under renewal. No longer returned: Pymal Tablets (B4-2199), Aquart Tablets (C4-1135) and Amosinin Tablets (C4-1156), all expired in November 2025, and the expired earlier entries of Coaxin Tablets (B4-8578) and D-Artepp 80 mg/640 mg Tablets (C4-1229), both of which keep a renewed Active registration. New: Viskart-P Tablet (A4-7394, approved 30 Jun 2026) and an Active entry for Zomal Tablet (A11-100075, approved 26 Aug 2026). Tanzania is unchanged at 8 presentations from three manufacturers: the TMDA extract of 4 Dec 2026 returns the same 8 certificates; Guilin's four now carry their strength, and name Guilin as registrant (was Shanghai Fosun). The milestone "Register detail: Tanzania and Nigeria" now gives these figures (it still gave those of 31 Aug 2026). Both countries still register DHA–PPQ, so the map and the 20 registers are unchanged.</description>
+      <link>https://kochrisdev.github.io/launch-transparency-dashboard/</link>
+      <guid isPermaLink="false">2026-12-13:DHA–PPQ:Country registration stage: Nigeria's re</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>DHA–PPQ: Country registration stage: register detail recounted from the NAFDAC Greenbo…</title>
       <description>Country registration stage: register detail recounted from the NAFDAC Greenbook and TMDA IMIS2 extracts of 3 Nov 2026, with the fetchers' own matching (which reproduces the earlier figures from the 31 Aug extracts). Tanzania: 8 presentations, was 10. Guilin's two D-Artepp Dispersible registrations TZ 16 H 0343 and TZ 16 H 0316, both expiring 1 Oct 2026, are no longer returned by the register; Guilin's D-ARTEPP Dispersible TZ 18 H 0202 is still registered. "four manufacturers" corrected to three: Guilin, KBN-Zhejiang (spelled three ways in the register) and Ajanta. Nigeria: 46 presentations, of which 23 are active and 23 have lapsed, was 47, 25 and 22. Upxin (B4-3672) and Fanexin Suspension Powder (B4-5146) expired on 27 Oct 2026 and are now Inactive; Pymal Suspension (C4-1046), lapsed since Sep 2025, is no longer returned. Both countries still register DHA–PPQ, so the map and the 20 registers are unchanged.</description>
@@ -207,13 +214,6 @@
       <description>Nigeria and Tanzania registrations verified against the national registers: TZA 2 (TMDA, 2022), NGA 1 (Greenbook granules, approved Feb 2024). The NGA/TZA registered-level map entries are now register-verified.</description>
       <link>https://kochrisdev.github.io/launch-transparency-dashboard/</link>
       <guid isPermaLink="false">2026-08-23:ASPY:Nigeria and Tanzania registrations verif</guid>
-      <pubDate>Sun, 23 Aug 2026 12:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>DHA–PPQ: WHO guideline recommendation year corrected to 2010 (second-edition treatment…</title>
-      <description>WHO guideline recommendation year corrected to 2010 (second-edition treatment guidelines; reaffirmed 2015) — previously shown as 2015.</description>
-      <link>https://kochrisdev.github.io/launch-transparency-dashboard/</link>
-      <guid isPermaLink="false">2026-08-23:DHA–PPQ:WHO guideline recommendation year correc</guid>
       <pubDate>Sun, 23 Aug 2026 12:00:00 GMT</pubDate>
     </item>
   </channel>
