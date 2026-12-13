@@ -8,9 +8,16 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# The job calls one URL and touches nothing in the repository.
+permissions: {}
+
 jobs:
   deploy-hook:
     runs-on: ubuntu-latest
     steps:
+      # Through env, not written into the script: the hook's address is a
+      # secret, and anyone who has it can start a production build.
       - name: Call Vercel deploy hook
-        run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "$HOOK"
