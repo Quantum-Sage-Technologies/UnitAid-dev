@@ -186,3 +186,42 @@ quarterly brief if due.
   here) still gives the `codebyjackson.github.io/launch-data-test` addresses;
   the Pages site of the repository this pipeline publishes to is
   `quantum-sage-technologies.github.io/unitaid-launch-data`.
+
+# 8. After the merge: the translation of the register's label
+
+Branch `fix/ongoing-renewal-translation`, from `main` `dcc775f`. One commit,
+`i18n/translations.json` only. Status: pushed, pull request open; not merged,
+nothing published yet.
+
+#167 was merged on 13 Dec 2026 and the translate bot ran. Step 1 of section 6
+found what it warned about, and one thing worse:
+
+| Text | The bot wrote | Problem |
+| --- | --- | --- |
+| Stage sentence, pt | 20 estão listadas como "Renovação Contínua" | The register's own word, in quotation marks, translated; and it means "continuous renewal". |
+| Stage sentence, fr | 20 sont en cours de « renouvellement » | States as fact what the English only quotes as a label. |
+| Milestone, fr and pt | "20 en cours de renouvellement." / 20 em "Renovação Contínua" | The same. |
+| Changelog line, fr | dont 23 actives et 20 renouvelées | **Wrong:** "20 renewed". The English says the register shows them as being renewed. |
+
+**The change.** French and Portuguese now keep "Ongoing Renewal" in English
+inside the quotation marks, followed by a gloss in brackets ("renouvellement
+en cours", "renovação em andamento"), since the label alone tells a French or
+Portuguese reader nothing. The French changelog line is rewritten on the
+pattern of the 16 Nov line. The Portuguese changelog line was right and is
+unchanged.
+
+**Rejected: adding "Ongoing Renewal" to `PROTECT` in
+`scripts/translate-strings.js`.** That list is for the project's own
+vocabulary; this is one register's status word in three strings. Edited by
+hand in `i18n/translations.json`, as #155 did. The entries are keyed on the
+English text, so the bot does not overwrite them unless the English changes.
+
+**Not checked by a French or Portuguese speaker.** The edits are small and
+follow wording already in the file, but they are mine, not the translators'.
+
+**Checked.** `test-build-dataset.js` 58 passed with no flag (the content file
+is current again); `build-locale-pages.js` all checks passed;
+`test-build-rbm-messages.js` 68 passed; validator 0 errors, 1 warning.
+
+Publish after this is merged, not before: a publish from `main` as it stands
+would send the bot's wording to RBM.
