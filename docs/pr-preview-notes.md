@@ -334,7 +334,8 @@ outsider's pull request.
 **Checked.** Both filters were run against real data: this repository's own
 pull request #167 is found by both, and a branch name that only forks use
 (`patch-1` on cli/cli) gives an empty result. `bash -n` on the script; both
-workflow files parse. Not run on GitHub: that needs a merge to `main`, since a
+workflow files parse. Merged as #168 on 13 Dec 2026. Not run on GitHub before
+the merge: that needs a merge to `main`, since a
 dispatched run uses the workflow file on `main`.
 
 **Left alone.**

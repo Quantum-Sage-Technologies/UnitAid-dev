@@ -4,7 +4,9 @@ Branch `chore/workflow-permissions-headers`, from `main` `af34690`. One
 commit, three files. Small hardening from the review of 13 Dec 2026; nothing
 here fixes a hole that could be used today.
 
-Status: one commit, pushed, pull request open; not merged.
+Status: merged as #169 on 13 Dec 2026. Checked on the live site afterwards:
+both headers are sent, and the English, French and Portuguese pages, the
+widget, the scripts and the API answer as before. Not opened in a browser.
 
 ## What changes
 
